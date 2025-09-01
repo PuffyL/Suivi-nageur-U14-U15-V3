@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suivi Nageur · PWA</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Suivi Nageur</h1>
+      <p class="small">PWA · remplis tes données quotidiennes · fonctionne hors‑ligne</p>
+    </header>
+
+    <form id="suiviForm" class="card">
+      <section class="grid-2">
+        <label>
+          <span>Nom</span>
+          <input id="nom" name="nom" type="text" placeholder="Ex: J. Dupont" required />
+        </label>
+        <label>
+          <span>Équipe</span>
+          <input id="equipe" name="equipe" type="text" placeholder="Ex: U14" />
+        </label>
+        <label>
+          <span>Date</span>
+          <input id="date" name="date" type="date" required />
+        </label>
+        <label>
+          <span>Type séance</span>
+          <input id="typeSeance" name="typeSeance" type="text" placeholder="Ex: Endurance, Sprint…" />
+        </label>
+      </section>
+
+      <h2>Charge d’entraînement</h2>
+      <section class="grid-3">
+        <label>
+          <span>Durée (min)</span>
+          <input id="dureeMin" name="dureeMin" type="number" inputmode="numeric" min="0" step="1" value="90" />
+        </label>
+        <label>
+          <span>RPE (0‑10)</span>
+          <input id="rpe" name="rpe" type="number" inputmode="numeric" min="0" max="10" step="1" />
+        </label>
+        <label>
+          <span>Charge (RPE × durée)</span>
+          <input id="charge" name="charge" type="number" readonly />
+        </label>
+      </section>
+
+      <h2>Bien‑être</h2>
+      <section class="grid-5">
+        <label>
+          <span>Sommeil (h)</span>
+          <input id="sleepHours" name="sleepHours" type="number" inputmode="decimal" min="0" step="0.5" value="8" />
+        </label>
+        <label>
+          <span>Fatigue (0‑5)</span>
+          <input id="fatigue" name="fatigue" type="number" inputmode="numeric" min="0" max="5" step="1" value="2" />
+        </label>
+        <label>
+          <span>Courbatures (0‑5)</span>
+          <input id="soreness" name="soreness" type="number" inputmode="numeric" min="0" max="5" step="1" value="2" />
+        </label>
+        <label>
+          <span>Stress (0‑5)</span>
+          <input id="stress" name="stress" type="number" inputmode="numeric" min="0" max="5" step="1" value="2" />
+        </label>
+        <label>
+          <span>Humeur (0‑5)</span>
+          <input id="mood" name="mood" type="number" inputmode="numeric" min="0" max="5" step="1" value="3" />
+        </label>
+      </section>
+
+      <section class="grid-2">
+        <label>
+          <span>Score bien‑être (%)</span>
+          <input id="wellnessScore" name="wellnessScore" type="number" readonly />
+        </label>
+        <label>
+          <span>Douleurs</span>
+          <input id="pains" name="pains" type="text" placeholder="Ex: épaule droite…" />
+        </label>
+      </section>
+
+      <label class="full">
+        <span>Commentaires</span>
+        <textarea id="commentaires" name="commentaires" rows="3" placeholder="Notes libres…"></textarea>
+      </label>
+
+      <footer class="actions">
+        <button type="submit">Envoyer</button>
+        <span id="status" class="status"></span>
+      </footer>
+    </form>
+
+    <p class="tip">Installe l’app&nbsp;: menu du navigateur → «&nbsp;Ajouter à l’écran d’accueil&nbsp;».</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
